@@ -3,6 +3,8 @@ import "./App.css";
 import reactLogo from "./assets/react.svg";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import SyntaxConditionals from "./pages/1_SyntaxConditionals";
+import VariablesScope from './pages/2_VariablesScope';
+
 
 // Fallback components for pages we haven't built yet
 const Todo = ({ title }: { title: string }) => (
@@ -142,7 +144,7 @@ export default function App() {
                 <Route path="/syntax" element={<SyntaxConditionals />} />
                 <Route
                   path="/variables"
-                  element={<Todo title="2. Variables & Scope" />}
+                  element={<VariablesScope />}
                 />
                 <Route
                   path="/objects"
