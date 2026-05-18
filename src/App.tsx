@@ -7,6 +7,7 @@ import VariablesScope from "./pages/2_VariablesScope";
 import ObjectsDestructuring from "./pages/3_ObjectsDestructuring";
 import ArrayMethods from "./pages/4_ArrayMethods";
 import FunctionsContext from "./pages/5_FunctionsContext";
+import AsyncOperations from "./pages/6_AsyncOperations";
 
 // Fallback components for pages we haven't built yet
 const Todo = ({ title }: { title: string }) => (
@@ -148,10 +149,7 @@ export default function App() {
                 <Route path="/objects" element={<ObjectsDestructuring />} />
                 <Route path="/arrays" element={<ArrayMethods />} />
                 <Route path="/functions" element={<FunctionsContext />} />
-                <Route
-                  path="/async"
-                  element={<Todo title="6. Async Operations" />}
-                />
+                <Route path="/async" element={<AsyncOperations />} />
                 <Route
                   path="/ts-basics"
                   element={<Todo title="7. TypeScript Basics" />}
