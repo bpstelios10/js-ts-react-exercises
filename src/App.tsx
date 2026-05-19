@@ -9,6 +9,8 @@ import ArrayMethods from "./pages/4_ArrayMethods";
 import FunctionsContext from "./pages/5_FunctionsContext";
 import AsyncOperations from "./pages/6_AsyncOperations";
 import TypeScriptBasics from "./pages/7_TypeScriptBasics";
+import TypeScriptAdvanced from "./pages/8_TypeScriptAdvanced";
+import ReactTypeScriptPatterns from "./pages/9_ReactTSPatterns";
 
 // Fallback components for pages we haven't built yet
 const Todo = ({ title }: { title: string }) => (
@@ -152,14 +154,8 @@ export default function App() {
                 <Route path="/functions" element={<FunctionsContext />} />
                 <Route path="/async" element={<AsyncOperations />} />
                 <Route path="/ts-basics" element={<TypeScriptBasics />} />
-                <Route
-                  path="/ts-advanced"
-                  element={<Todo title="8. TypeScript Advanced" />}
-                />
-                <Route
-                  path="/react-ts"
-                  element={<Todo title="9. React with TS Patterns" />}
-                />
+                <Route path="/ts-advanced" element={<TypeScriptAdvanced />} />
+                <Route path="/react-ts" element={<ReactTypeScriptPatterns />} />
               </Routes>
             </main>
           </div>
