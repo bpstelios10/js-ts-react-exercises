@@ -1,3 +1,5 @@
+import RC1_JSXBigList from "./RC1_JSXBigList";
+
 export default function RC1_JSXBasics() {
   // 1. Defining standard local variables
   const studentName = "Alex";
@@ -12,11 +14,7 @@ export default function RC1_JSXBasics() {
   ];
 
   // Exercise Step 1. create a list of objects called skills, with id number, name string and isAdvanced boolean.
-  const skills = [
-    { id: 1, name: "JavaScript", isAdvanced: false },
-    { id: 2, name: "TypeScript", isAdvanced: true },
-    { id: 3, name: "React", isAdvanced: true },
-  ];
+  // was moved to 
 
   return (
     <div
@@ -60,17 +58,7 @@ export default function RC1_JSXBasics() {
         </ul>
 
         <h4>Exercise Step 2: Render the skills list</h4>
-        <ul style={{ paddingLeft: "20px" }}>
-          {skills.map((skill) => (
-            <li
-              key={skill.id}
-              style={{ marginBottom: "8px", color: "#1da445" }}
-            >
-              Skill {skill.name} with id {skill.id}{" "}
-              {skill.isAdvanced && " 🔥 (Advanced)"}
-            </li>
-          ))}
-        </ul>
+        <RC1_JSXBigList />
       </div>
     </div>
   );
