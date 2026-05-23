@@ -8,6 +8,23 @@ export function useSkills() {
     { id: 3, name: "React", isAdvanced: true },
   ]);
 
+  // 💡 NEW METHOD: Encapsulates the logic for creation safely
+  function handleAddSkill(name: string, isAdvanced: boolean) {
+    if (!name.trim()) return; // Guard clause against empty strings
+    
+    const newSkill: Skill = {
+      id: Date.now(), // Generate a unique timestamp ID
+      name: name,
+      isAdvanced: isAdvanced,
+    };
+
+    setSkills((prev) => [...prev, newSkill]);
+  }
+
+  function handleHardDeleteSkill(skillId: number) {
+    setSkills(prev => prev.filter(s => s.id !== skillId));
+  }
+
   function handleToggleAdvanced(skillId: number) {
     setSkills((prev) =>
       prev.map((s) => (s.id === skillId ? { ...s, isAdvanced: !s.isAdvanced } : s))
@@ -24,5 +41,7 @@ export function useSkills() {
     skills: skills.filter((s) => !s.isDeleted),
     handleToggleAdvanced,
     handleDeleteSkill,
+    handleAddSkill,
+    handleHardDeleteSkill
   };
 }
