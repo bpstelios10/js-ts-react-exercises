@@ -1,54 +1,9 @@
-import { useState } from "react";
-
-interface Skill {
-  id: number;
-  name: string;
-  isAdvanced: boolean;
-  isDeleted?: boolean;
-}
+import { useSkills } from "../../hooks/useSkills";
+import { SkillBadge } from "./RC1_JSXBigList";
 
 export default function RC2_UseState() {
-  // 2. Initialize our state hook with type safety and default data
-  const [skills, setSkills] = useState<Skill[]>([
-    { id: 1, name: "JavaScript", isAdvanced: false, isDeleted: false },
-    { id: 2, name: "TypeScript", isAdvanced: true, isDeleted: false },
-    { id: 3, name: "React", isAdvanced: false, isDeleted: false },
-  ]);
-
-  // 3. Helper to toggle the advanced badge safely without direct mutation
-  function handleToggleAdvanced(skillId: number) {
-    setSkills((prevSkills) =>
-      prevSkills.map(
-        (skill) =>
-          skill.id === skillId
-            ? { ...skill, isAdvanced: !skill.isAdvanced } // Return a new object copy
-            : skill, // Keep unchanged items as they are
-      ),
-    );
-  }
-
-  // 4. Helper to delete a skill without direct mutation
-  function handleDeleteSkill(skillId: number) {
-    setSkills((prevSkills) =>
-      prevSkills.map(
-        (skill) =>
-          skill.id === skillId
-            ? { ...skill, isDeleted: true } // Mutated copy
-            : skill, // Keep original reference safely
-      ),
-    );
-  }
-
-  // Pure presentation helper from Chapter 1
-  function renderSkillBadge(isAdvanced: boolean) {
-    if (!isAdvanced) return null;
-    return (
-      <span style={{ color: "#ff9800", fontWeight: "bold" }}>
-        {" "}
-        🔥 (Advanced)
-      </span>
-    );
-  }
+  // One clean invocation pulls everything out!
+  const { skills, handleToggleAdvanced, handleDeleteSkill } = useSkills();
 
   return (
     <div
@@ -91,7 +46,7 @@ export default function RC2_UseState() {
                 {/* Left side content */}
                 <span style={{ color: "#a3be8c" }}>
                   {skill.name} (ID: {skill.id}){" "}
-                  {renderSkillBadge(skill.isAdvanced)}
+                  <SkillBadge isAdvanced={skill.isAdvanced} />
                 </span>
 
                 {/* Right side content */}
