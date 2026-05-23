@@ -2,6 +2,7 @@ import { useState } from "react";
 import RC1_JSXBasics from "./react-chapters/RC1_JSXBasics";
 import RC2_UseState from "./react-chapters/RC2_UseState";
 import RC5_UseReducer from "./react-chapters/RC5_UseReducer";
+import RC3_UseEffect from "./react-chapters/RC3_UseEffect";
 
 type SubChapter = "hub" | "rc1" | "rc2" | "rc3" | "rc4" | "rc5" | "rc6" | "rc7" | "rc8";
 
@@ -59,6 +60,7 @@ export default function ReactTypeScriptPatterns() {
       {/* Sub-page Renders */}
       {activeModule === "rc1" && <RC1_JSXBasics />}
       {activeModule === "rc2" && <RC2_UseState />}
+      {activeModule === "rc3" && <RC3_UseEffect />}
       {activeModule === "rc5" && <RC5_UseReducer />}
       
       {/* Fallback for unfinished boilerplate views */}
