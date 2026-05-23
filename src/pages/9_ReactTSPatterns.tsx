@@ -1,8 +1,9 @@
 import { useState } from "react";
 import RC1_JSXBasics from "./react-chapters/RC1_JSXBasics";
 import RC2_UseState from "./react-chapters/RC2_UseState";
-import RC5_UseReducer from "./react-chapters/RC5_UseReducer";
 import RC3_UseEffect from "./react-chapters/RC3_UseEffect";
+import RC4_CustomProps from "./react-chapters/RC4_CustomProps";
+import RC5_UseReducer from "./react-chapters/RC5_UseReducer";
 
 type SubChapter = "hub" | "rc1" | "rc2" | "rc3" | "rc4" | "rc5" | "rc6" | "rc7" | "rc8";
 
@@ -61,10 +62,11 @@ export default function ReactTypeScriptPatterns() {
       {activeModule === "rc1" && <RC1_JSXBasics />}
       {activeModule === "rc2" && <RC2_UseState />}
       {activeModule === "rc3" && <RC3_UseEffect />}
+      {activeModule === "rc4" && <RC4_CustomProps />}
       {activeModule === "rc5" && <RC5_UseReducer />}
       
       {/* Fallback for unfinished boilerplate views */}
-      {["rc3", "rc4", "rc6", "rc7", "rc8"].includes(activeModule) && (
+      {["rc6", "rc7", "rc8"].includes(activeModule) && (
         <div style={{ textAlign: "center", padding: "40px" }}>
           <h3>🚧 Sub-Module Construction Zone</h3>
           <p>We will write this dedicated layout component page next!</p>
