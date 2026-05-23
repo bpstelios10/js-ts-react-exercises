@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./App.css";
 import reactLogo from "./assets/react.svg";
+import { SkillProvider } from "./context/SkillContext";
+
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import SyntaxConditionals from "./pages/1_SyntaxConditionals";
 import VariablesScope from "./pages/2_VariablesScope";
@@ -34,54 +36,56 @@ export default function App() {
           </div>
         </div>
 
-        <BrowserRouter>
-          <div style={{ display: "flex", fontFamily: "sans-serif", minHeight: "100vh", margin: 0 }}>
-            
-            {/* Left Sidebar Navigation */}
-            <nav
-              style={{
-                width: "280px",
-                background: "#1e1e24",
-                color: "#fff",
-                padding: "20px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "12px",
-              }}
-            >
-              <h3 style={{ margin: "0 0 5px 0", color: "#61dafb" }}>⚡ JS / TS Foundation</h3>
-              <Link to="/syntax" style={{ color: "#aaa", textDecoration: "none" }}>1. Syntax & Conditionals</Link>
-              <Link to="/variables" style={{ color: "#aaa", textDecoration: "none" }}>2. Variables & Scope</Link>
-              <Link to="/objects" style={{ color: "#aaa", textDecoration: "none" }}>3. Objects & Destructuring</Link>
-              <Link to="/arrays" style={{ color: "#aaa", textDecoration: "none" }}>4. Array Methods</Link>
-              <Link to="/functions" style={{ color: "#aaa", textDecoration: "none" }}>5. Functions & Context</Link>
-              <Link to="/async" style={{ color: "#aaa", textDecoration: "none" }}>6. Async Operations</Link>
-              <Link to="/ts-basics" style={{ color: "#aaa", textDecoration: "none" }}>7. TypeScript Basics</Link>
-              <Link to="/ts-advanced" style={{ color: "#aaa", textDecoration: "none" }}>8. TypeScript Advanced</Link>
+        <SkillProvider> {/* 🔌 Wrap the entire root core engine layout */}
+          <BrowserRouter>
+            <div style={{ display: "flex", fontFamily: "sans-serif", minHeight: "100vh", margin: 0 }}>
               
-              <hr style={{ width: "100%", borderColor: "#333", margin: "10px 0" }} />
-              
-              <h3 style={{ margin: "0 0 5px 0", color: "#a3be8c" }}>⚛️ React Master Track</h3>
-              <Link to="/" style={{ color: "#fff", fontWeight: "bold", textDecoration: "none" }}>🚀 React Course Home Hub</Link>
-            </nav>
+              {/* Left Sidebar Navigation */}
+              <nav
+                style={{
+                  width: "280px",
+                  background: "#1e1e24",
+                  color: "#fff",
+                  padding: "20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "12px",
+                }}
+              >
+                <h3 style={{ margin: "0 0 5px 0", color: "#61dafb" }}>⚡ JS / TS Foundation</h3>
+                <Link to="/syntax" style={{ color: "#aaa", textDecoration: "none" }}>1. Syntax & Conditionals</Link>
+                <Link to="/variables" style={{ color: "#aaa", textDecoration: "none" }}>2. Variables & Scope</Link>
+                <Link to="/objects" style={{ color: "#aaa", textDecoration: "none" }}>3. Objects & Destructuring</Link>
+                <Link to="/arrays" style={{ color: "#aaa", textDecoration: "none" }}>4. Array Methods</Link>
+                <Link to="/functions" style={{ color: "#aaa", textDecoration: "none" }}>5. Functions & Context</Link>
+                <Link to="/async" style={{ color: "#aaa", textDecoration: "none" }}>6. Async Operations</Link>
+                <Link to="/ts-basics" style={{ color: "#aaa", textDecoration: "none" }}>7. TypeScript Basics</Link>
+                <Link to="/ts-advanced" style={{ color: "#aaa", textDecoration: "none" }}>8. TypeScript Advanced</Link>
+                
+                <hr style={{ width: "100%", borderColor: "#333", margin: "10px 0" }} />
+                
+                <h3 style={{ margin: "0 0 5px 0", color: "#a3be8c" }}>⚛️ React Master Track</h3>
+                <Link to="/" style={{ color: "#fff", fontWeight: "bold", textDecoration: "none" }}>🚀 React Course Home Hub</Link>
+              </nav>
 
-            {/* Main Content Area */}
-            <main style={{ flex: 1, padding: "40px", background: "#f8f9fa", color: "#2e3440" }}>
-              <Routes>
-                {/* Chapter 9 is now set explicitly as our Root Landing page */}
-                <Route path="/" element={<ReactTypeScriptPatterns />} />
-                <Route path="/syntax" element={<SyntaxConditionals />} />
-                <Route path="/variables" element={<VariablesScope />} />
-                <Route path="/objects" element={<ObjectsDestructuring />} />
-                <Route path="/arrays" element={<ArrayMethods />} />
-                <Route path="/functions" element={<FunctionsContext />} />
-                <Route path="/async" element={<AsyncOperations />} />
-                <Route path="/ts-basics" element={<TypeScriptBasics />} />
-                <Route path="/ts-advanced" element={<TypeScriptAdvanced />} />
-              </Routes>
-            </main>
-          </div>
-        </BrowserRouter>
+              {/* Main Content Area */}
+              <main style={{ flex: 1, padding: "40px", background: "#f8f9fa", color: "#2e3440" }}>
+                <Routes>
+                  {/* Chapter 9 is now set explicitly as our Root Landing page */}
+                  <Route path="/" element={<ReactTypeScriptPatterns />} />
+                  <Route path="/syntax" element={<SyntaxConditionals />} />
+                  <Route path="/variables" element={<VariablesScope />} />
+                  <Route path="/objects" element={<ObjectsDestructuring />} />
+                  <Route path="/arrays" element={<ArrayMethods />} />
+                  <Route path="/functions" element={<FunctionsContext />} />
+                  <Route path="/async" element={<AsyncOperations />} />
+                  <Route path="/ts-basics" element={<TypeScriptBasics />} />
+                  <Route path="/ts-advanced" element={<TypeScriptAdvanced />} />
+                </Routes>
+              </main>
+            </div>
+          </BrowserRouter>
+        </SkillProvider>
       </section>
     </>
   );

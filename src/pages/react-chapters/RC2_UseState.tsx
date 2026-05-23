@@ -1,9 +1,9 @@
-import { useSkills } from "../../hooks/useSkills";
+import { useGlobalSkills } from "../../context/SkillContext"; // 💡 Import the consumer hook
 import { SkillBadge } from "./RC1_JSXBigList";
 
 export default function RC2_UseState() {
   // One clean invocation pulls everything out!
-  const { skills, handleToggleAdvanced, handleDeleteSkill } = useSkills();
+  const { skills, handleToggleAdvanced, handleDeleteSkill } = useGlobalSkills();
 
   return (
     <div
