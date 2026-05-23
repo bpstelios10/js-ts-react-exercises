@@ -25,6 +25,7 @@ export default function ReactTypeScriptPatterns() {
   );
 
   return (
+    <SkillProvider> {/* 🔌 Wrap the entire root core engine layout */}
       <div style={{ color: "#fff", background: "#2e3440", padding: "30px", borderRadius: "8px", minHeight: "80vh" }}>
         
         {/* Top Navigation Bar */}
@@ -77,5 +78,6 @@ export default function ReactTypeScriptPatterns() {
           </div>
         )}
       </div>
+    </SkillProvider>
   );
 }

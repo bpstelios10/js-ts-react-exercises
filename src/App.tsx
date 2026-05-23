@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import reactLogo from "./assets/react.svg";
-import { SkillProvider } from "./context/SkillContext";
+// import { SkillProvider } from "./context/SkillContext";
 
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import SyntaxConditionals from "./pages/1_SyntaxConditionals";
@@ -36,7 +36,8 @@ export default function App() {
           </div>
         </div>
 
-        <SkillProvider> {/* 🔌 Wrap the entire root core engine layout */}
+        {/* We could add here the context, to be shared around the whole app. but for performance improvement, lets do it on chap 9 only */}
+        {/* <SkillProvider> 🔌 Wrap the entire root core engine layout */}
           <BrowserRouter>
             <div style={{ display: "flex", fontFamily: "sans-serif", minHeight: "100vh", margin: 0 }}>
               
@@ -85,7 +86,7 @@ export default function App() {
               </main>
             </div>
           </BrowserRouter>
-        </SkillProvider>
+        {/* </SkillProvider> */}
       </section>
     </>
   );

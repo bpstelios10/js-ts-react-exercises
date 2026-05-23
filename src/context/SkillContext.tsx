@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import type { Skill } from "../types/skill";
+import { useSkills } from "../hooks/useSkills";
 
 // 1. Define what data shapes and methods the context engine will broadcast globally
 interface SkillContextType {
@@ -15,29 +16,7 @@ const SkillContext = createContext<SkillContextType | undefined>(undefined);
 
 // 3. Create the Provider Wrapper Component
 export function SkillProvider({ children }: { children: ReactNode }) {
-  const [skills, setSkills] = useState<Skill[]>([
-    { id: 601, name: "Global State Management", isAdvanced: true },
-    { id: 602, name: "Context Provider Design", isAdvanced: false },
-  ]);
-
-  function handleAddSkill(name: string) {
-    if (!name.trim()) return;
-    setSkills((prev) => [...prev, { id: Date.now(), name, isAdvanced: false }]);
-  }
-
-  function handleToggleAdvanced(id: number) {
-    setSkills((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, isAdvanced: !s.isAdvanced } : s))
-    );
-  }
-
-  function handleHardDeleteSkill(id: number) {
-    setSkills((prev) => prev.filter((s) => s.id !== id));
-  }
-
-  function handleDeleteSkill(id: number) {
-    //
-  }
+  const { skills, handleAddSkill, handleHardDeleteSkill, handleToggleAdvanced, handleDeleteSkill } = useSkills();
 
   return (
     // 💡 The 'value' prop contains the actual live state broadcasted down the tree
