@@ -7,6 +7,7 @@ import RC3_UseEffect from "./react-chapters/RC3_UseEffect";
 import RC4_CustomProps from "./react-chapters/RC4_CustomProps";
 import RC5_UseReducer from "./react-chapters/RC5_UseReducer";
 import RC6_ContextAPI from "./react-chapters/RC6_ContextAPI";
+import RC7_CustomHooks from "./react-chapters/RC7_CustomHooks"
 
 type SubChapter = "hub" | "rc1" | "rc2" | "rc3" | "rc4" | "rc5" | "rc6" | "rc7" | "rc8";
 
@@ -69,9 +70,10 @@ export default function ReactTypeScriptPatterns() {
         {activeModule === "rc4" && <RC4_CustomProps />}
         {activeModule === "rc5" && <RC5_UseReducer />}
         {activeModule === "rc6" && <RC6_ContextAPI />}
+        {activeModule === "rc7" && <RC7_CustomHooks />}
         
         {/* Fallback for unfinished boilerplate views */}
-        {["rc7", "rc8"].includes(activeModule) && (
+        {["rc8"].includes(activeModule) && (
           <div style={{ textAlign: "center", padding: "40px" }}>
             <h3>🚧 Sub-Module Construction Zone</h3>
             <p>We will write this dedicated layout component page next!</p>

@@ -77,7 +77,7 @@ export default function RC2_UseState() {
                     }}
                     onClick={() => handleDeleteSkill(skill.id)}
                   >
-                    ❌ Delete
+                    ❌ SOFT Delete
                   </button>
                 </div>
               </li>

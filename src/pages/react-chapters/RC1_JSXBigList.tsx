@@ -9,6 +9,15 @@ export function SkillBadge({ isAdvanced }: { isAdvanced: boolean }) {
   );
 }
 
+export function SkillSoftDeletedBadge({ isDeleted }: { isDeleted?: boolean }) {
+  if (!isDeleted) return null; // Returns nothing, keeping the DOM clean
+  return (
+    <span style={{ color: "#00e5ff", fontWeight: "bold" }}>
+      {" "}Soft Deleted
+    </span>
+  );
+}
+
 export default function RC1_JSXBigList() {
   // Pull our list directly out of the shared hook system
   const { skills } = useSkills();
